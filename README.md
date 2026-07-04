@@ -3,6 +3,22 @@
 一款基于 [AstrBot](https://github.com/Soulter/AstrBot) 的插件，用于生成 **Project SEKAI（PJSK）** 和 **Arcaea** 角色表情包（梗图）。
 
 > 通过 Vercel 部署的外部 API 将文字渲染到角色图片上，插件负责用户交互流程。
+API仓库[kamicry/next-sticker](
+可部署在vercel，点击下面的按钮一键部署:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/kamicry/next-sticker)
+
+或在服务器上部署
+```bash
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+```
+
+打开 [http://localhost:3000](http://localhost:3000)。
+
 
 ---
 
@@ -51,6 +67,21 @@
 ## ☁️ 部署 API 后端
 
 本插件依赖一个独立的 Vercel API 服务进行表情渲染，需要自行部署。
+可部署在vercel，点击下面的按钮一键部署:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/kamicry/next-sticker)
+
+或在服务器上部署
+```bash
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+```
+
+打开 [http://localhost:3000](http://localhost:3000)。
+
 
 ### API 请求格式
 
