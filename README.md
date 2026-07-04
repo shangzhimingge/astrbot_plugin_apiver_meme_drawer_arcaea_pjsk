@@ -2,6 +2,8 @@
 
 一款基于 [AstrBot](https://github.com/Soulter/AstrBot) 的插件，用于生成 **Project SEKAI（PJSK）** 和 **Arcaea** 角色表情包（梗图）。
 
+参考https://github.com/lgc-NB2Dev/nonebot-plugin-meme-stickers -参考Python代码用nextjs重写生成表情包
+
 示例：[https://next-sticker.vercel.app/api/overlay-text](https://next-sticker.vercel.app/api/overlay-text)
 
 > 通过 Vercel 部署的外部 API 将文字渲染到角色图片上，插件负责用户交互流程。
@@ -171,10 +173,8 @@ astrbot-plugin-pjsk-sticker/
 ## 🙏 致谢
 
 - [AstrBot](https://github.com/Soulter/AstrBot) — 插件框架
-- https://github.com/araea/koishi-plugin-pjsk-pptr -角色配置文件参考，以及pjsk表情来源
-- https://github.com/lgc-NB2Dev/meme-stickers-hub -arcaea表情包来源
-- https://github.com/lgc-NB2Dev/nonebot-plugin-meme-stickers -表情生成流程参考
-- https://github.com/Rosemoe/arcaea-stickers -arcaea表情包来源
+- https://github.com/araea/koishi-plugin-pjsk-pptr -角色配置文件参考
+- https://github.com/kamicry/arcpjsk-hub -表情包来源
+- https://github.com/lgc-NB2Dev/nonebot-plugin-meme-stickers -参考Python代码用nextjs重写生成表情包
 - 感谢DeepSeek-v4的抓虫🐛
-- [Project SEKAI](https://pjsekai.sega.jp/) — 角色素材版权归 SEGA / Colorful Palette 所有
-- [Arcaea](https://arcaea.lowiro.com/) — 角色素材版权归 lowiro 所有
+
