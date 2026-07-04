@@ -1,10 +1,15 @@
 # 🎨 PJSK & Arcaea 表情包生成器（AstrBot 插件）
 
 一款基于 [AstrBot](https://github.com/Soulter/AstrBot) 的插件，用于生成 **Project SEKAI（PJSK）** 和 **Arcaea** 角色表情包（梗图）。
+
 示例：[https://next-sticker.vercel.app/api/overlay-text](https://next-sticker.vercel.app/api/overlay-text)
+
 > 通过 Vercel 部署的外部 API 将文字渲染到角色图片上，插件负责用户交互流程。
+> 
 API仓库[kamicry/next-sticker](https://github.com/kamicry/next-sticker/)
+
 !!!astrbot插件配置里必须填写api
+
 [http://localhost:3000/api/overlay-text](http://localhost:3000/api/overlay-text)
 
 api可部署在vercel，点击下面的按钮一键部署:
