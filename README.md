@@ -171,5 +171,10 @@ astrbot-plugin-pjsk-sticker/
 ## 🙏 致谢
 
 - [AstrBot](https://github.com/Soulter/AstrBot) — 插件框架
+- https://github.com/araea/koishi-plugin-pjsk-pptr -角色配置文件参考，以及pjsk表情来源
+- https://github.com/lgc-NB2Dev/meme-stickers-hub -arcaea表情包来源
+- https://github.com/lgc-NB2Dev/nonebot-plugin-meme-stickers -表情生成流程参考
+- https://github.com/Rosemoe/arcaea-stickers -arcaea表情包来源
+- 感谢DeepSeek-v4的抓虫🐛
 - [Project SEKAI](https://pjsekai.sega.jp/) — 角色素材版权归 SEGA / Colorful Palette 所有
 - [Arcaea](https://arcaea.lowiro.com/) — 角色素材版权归 lowiro 所有
