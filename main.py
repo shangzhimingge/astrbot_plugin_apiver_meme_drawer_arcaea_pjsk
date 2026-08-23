@@ -210,6 +210,11 @@ class StickerPlugin(Star):
                                     Comp.Plain(text=f"✨ 贴纸生成完成！\n角色：{character_name}\n文字：{text}")
                                 ])
                             else:
+                                logger.error(
+                                    f"图片生成失败，状态码: {response.status_code}, "
+                                    f"响应内容: {response.text[:1000]}, "
+                                    f"请求URL: {url}"
+                                )
                                 yield event.plain_result(f"❌ 图片生成失败，状态码: {response.status_code}")
                     except Exception as e:
                         logger.error(f"下载图片时出错: {e}")
@@ -424,7 +429,11 @@ class StickerPlugin(Star):
                             Comp.Plain(text="贴纸生成完成！如需再次生成，请输入 /draw")
                         ])
                     else:
-                        logger.error(f"下载图片失败，状态码: {response.status_code}")
+                        logger.error(
+                            f"下载图片失败，状态码: {response.status_code}, "
+                            f"响应内容: {response.text[:1000]}, "
+                            f"请求URL: {url}"
+                        )
                         if session_key in self.sessions:
                             del self.sessions[session_key]
                         return event.plain_result(f"图片生成失败，请重试。如需再次生成，请输入 /draw")
@@ -447,9 +456,12 @@ class StickerPlugin(Star):
         base_url = self.api_url
 
         if pack == "arcaea":
-            # arcaea: style 有值则追加后缀（如 hikari1.png, tairitsu2.png）
+            # Arcaea 的第一种样式没有数字后缀（如 hikari.png、tairitsu.png）
             char_lower = character.lower()
-            filename = f"{char_lower}{style_id}.png" if style_id else f"{char_lower}.png"
+            if style_id is None or str(style_id) in ("", "1"):
+                filename = f"{char_lower}.png"
+            else:
+                filename = f"{char_lower}{style_id}.png"
             image_path = f"https://raw.githubusercontent.com/kamicry/arcpjsk-hub/main/arcaea/{character}/{filename}"
         else:
             # pjsk: 保留 style_id
