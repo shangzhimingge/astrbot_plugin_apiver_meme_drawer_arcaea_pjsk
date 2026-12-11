@@ -9,6 +9,12 @@ import urllib.parse
 import base64
 import httpx
 
+
+def _log_image_request_failure(label, status_code):
+    """Log a fixed failure label and HTTP status without request or response data."""
+    logger.error(f"{label}，HTTP 状态码: {status_code}")
+
+
 @register("astrbot_plugin_pjsk_sticker", "kamicry", "pjsk表情包生成器", "v1.2.1")
 class StickerPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -210,15 +216,11 @@ class StickerPlugin(Star):
                                     Comp.Plain(text=f"✨ 贴纸生成完成！\n角色：{character_name}\n文字：{text}")
                                 ])
                             else:
-                                logger.error(
-                                    f"图片生成失败，状态码: {response.status_code}, "
-                                    f"响应内容: {response.text[:1000]}, "
-                                    f"请求URL: {url}"
-                                )
+                                _log_image_request_failure("图片生成失败", response.status_code)
                                 yield event.plain_result(f"❌ 图片生成失败，状态码: {response.status_code}")
-                    except Exception as e:
-                        logger.error(f"下载图片时出错: {e}")
-                        yield event.plain_result(f"❌ 图片下载失败: {str(e)}")
+                    except Exception:
+                        logger.error("图片下载请求失败")
+                        yield event.plain_result("❌ 图片下载失败")
                 except ValueError:
                     yield event.plain_result(f"❌ 参数错误，请检查序号是否为数字")
             else:
@@ -429,22 +431,18 @@ class StickerPlugin(Star):
                             Comp.Plain(text="贴纸生成完成！如需再次生成，请输入 /draw")
                         ])
                     else:
-                        logger.error(
-                            f"下载图片失败，状态码: {response.status_code}, "
-                            f"响应内容: {response.text[:1000]}, "
-                            f"请求URL: {url}"
-                        )
+                        _log_image_request_failure("下载图片失败", response.status_code)
                         if session_key in self.sessions:
                             del self.sessions[session_key]
                         return event.plain_result(f"图片生成失败，请重试。如需再次生成，请输入 /draw")
-            except Exception as e:
-                logger.error(f"下载图片时出错: {e}")
+            except Exception:
+                logger.error("下载图片请求失败")
                 if session_key in self.sessions:
                     del self.sessions[session_key]
-                return event.plain_result(f"图片下载失败: {str(e)}\n如需再次生成，请输入 /draw")
+                return event.plain_result("图片下载失败，请重试。如需再次生成，请输入 /draw")
             
-        except Exception as e:
-            logger.error(f"处理贴纸会话时出错: {e}")
+        except Exception:
+            logger.error("处理贴纸会话时出错")
             if session_key in self.sessions:
                 del self.sessions[session_key]
             return event.plain_result("处理过程中出现错误，请重新开始")
